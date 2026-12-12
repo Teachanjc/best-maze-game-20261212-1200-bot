@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Cartographer — Ink the Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="hud-level">Page 1 · First Page</div>
+    <div class="hud-stat"><span class="label">Time</span><span class="value" id="hud-timer">00:00</span></div>
+    <div class="hud-stat"><span class="label">Steps</span><span class="value" id="hud-steps">0</span></div>
+    <div id="oil-wrap"><span class="label">Lantern Oil</span><div id="oil-bar"><div id="oil-fill"></div></div><span id="oil-text">100%</span></div>
+    <div class="hud-stat"><span class="label">Star Keys</span><span class="value" id="hud-keys">☆</span><span class="label" id="hud-keys-label">0/1 keys</span></div>
+    <div class="hud-stat"><span class="label">Chalk</span><span class="value" id="hud-chalk">Chalk 3</span></div>
+    <div class="hud-stat"><span class="label">Pulse</span><span class="value" id="hud-pulse">Pulse 1</span></div>
+    <button class="hud-btn" id="btn-pause">Pause</button>
+    <button class="hud-btn" id="btn-restart">Restart</button>
+    <button class="hud-btn" id="btn-mute">🔊 Sound on</button>
+    <button class="hud-btn" id="btn-atlas">Atlas</button>
+  </header>
+  <canvas id="maze-canvas" width="936" height="656"></canvas>
+  <aside id="sidebar">
+    <h2>Atlas Minimap</h2>
+    <canvas id="minimap-canvas" width="312" height="260"></canvas>
+    <p id="map-note">Walked corridors are inked onto your atlas page. Gold stars are keys, G is the brass exit gate.</p>
+    <div class="tool-row"><span>🖍 Chalk marks</span><span>Q or click to mark</span></div>
+    <div class="tool-row"><span>🧭 Compass pulse</span><span>Space / E</span></div>
+    <div class="tool-row"><span>🏃 Sprint</span><span>Hold Shift (burns oil)</span></div>
+    <div class="tool-row"><span>⏸ Pause</span><span>P / Esc</span></div>
+    <div class="tool-row"><span>🔁 Restart page</span><span>R</span></div>
+    <div class="tool-row"><span>🔇 Mute</span><span>M</span></div>
+    <p id="hint-line">Move with WASD or arrow keys. Collect every star key, then reach the teal EXIT gate. Dead ends cost oil — mark them with chalk.</p>
+  </aside>
+  <div id="toast" class="hidden"></div>
+  <div id="screen-title" class="screen">
+    <div class="panel">
+      <h1>Lantern Cartographer</h1>
+      <p class="tagline">Ink the maze. Spend your oil wisely.</p>
+      <p>You are a map-maker's apprentice carrying a paper lantern through the unmapped Inkwood. Every corridor you walk is inked onto your atlas minimap. Find the star keys, open the brass exit gate, and finish all 12 pages before your oil runs dry.</p>
+      <div class="controls-list">
+        <div><b>WASD / Arrows</b> — move &nbsp; <b>Shift</b> — sprint (burns oil)</div>
+        <div><b>Space / E</b> — compass pulse &nbsp; <b>Q / Click</b> — chalk mark</div>
+        <div><b>P / Esc</b> — pause &nbsp; <b>R</b> — restart &nbsp; <b>M</b> — mute &nbsp; <b>Enter</b> — continue</div>
+      </div>
+      <div id="atlas-grid"></div>
+      <button class="big-btn" id="btn-title-play">Begin the First Page</button>
+    </div>
+  </div>
+  <div id="screen-pause" class="screen hidden">
+    <div class="panel">
+      <h2>Paused</h2>
+      <p>The lantern waits. Your page, keys and oil are exactly where you left them.</p>
+      <button class="big-btn" id="btn-resume">Resume</button>
+      <button class="big-btn secondary" id="btn-pause-restart">Restart Page</button>
+      <button class="big-btn secondary" id="btn-quit">Back to Atlas</button>
+    </div>
+  </div>
+  <div id="screen-results" class="screen hidden">
+    <div class="panel">
+      <h2 id="result-title">Page complete!</h2>
+      <div id="result-stars">★★★</div>
+      <div class="result-grid">
+        <span class="r-label">Time</span><span class="r-value" id="result-time">00:00</span>
+        <span class="r-label">Steps</span><span class="r-value" id="result-steps">0</span>
+        <span class="r-label">Oil left</span><span class="r-value" id="result-oil">0%</span>
+        <span class="r-label">Map inked</span><span class="r-value" id="result-map">0%</span>
+      </div>
+      <p id="result-par"></p>
+      <button class="big-btn" id="btn-next">Next Page</button>
+      <button class="big-btn secondary" id="btn-replay">Replay Page</button>
+      <button class="big-btn secondary" id="btn-results-atlas">Atlas</button>
+    </div>
+  </div>
+  <div id="screen-over" class="screen hidden">
+    <div class="panel">
+      <h2 id="over-title">The lantern went out</h2>
+      <p id="over-text"></p>
+      <button class="big-btn" id="btn-retry">Try the Page Again</button>
+      <button class="big-btn secondary" id="btn-over-atlas">Back to Atlas</button>
+    </div>
+  </div>
+  <div id="selftest"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
